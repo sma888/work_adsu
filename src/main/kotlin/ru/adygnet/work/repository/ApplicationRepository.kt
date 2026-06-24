@@ -18,14 +18,17 @@ interface ApplicationRepository : JpaRepository<Application, UUID> {
         LEFT JOIN FETCH a.status 
         LEFT JOIN FETCH a.vacancy v
         LEFT JOIN FETCH v.employer
+        LEFT JOIN FETCH v.faculty
         WHERE a.vacancy.id = :vacancyId
     """)
     fun findByVacancyIdWithApplicant(@Param("vacancyId") vacancyId: UUID): List<Application>
 
     @Query("""
         SELECT a FROM Application a 
+        LEFT JOIN FETCH a.applicant
         LEFT JOIN FETCH a.vacancy v
         LEFT JOIN FETCH v.employer
+        LEFT JOIN FETCH v.faculty
         LEFT JOIN FETCH a.status 
         WHERE a.applicant.id = :applicantId
         ORDER BY a.createdAt DESC

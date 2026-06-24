@@ -17,7 +17,13 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
   })
   if (!res.ok) {
     const text = await res.text()
-    throw new Error(text || res.statusText)
+    try {
+      const json = JSON.parse(text) as { message?: string; error?: string }
+      throw new Error(json.message || json.error || text)
+    } catch (e) {
+      if (e instanceof Error && e.message !== text) throw e
+      throw new Error(text || res.statusText)
+    }
   }
   if (res.status === 204) return undefined as T
   const contentType = res.headers.get('content-type') ?? ''

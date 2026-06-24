@@ -2,6 +2,7 @@
 .gradle/
 build/
 backend/
+data/
 
 # Frontend
 frontend/node_modules/

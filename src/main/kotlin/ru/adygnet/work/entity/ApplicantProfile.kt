@@ -1,7 +1,7 @@
 package ru.adygnet.work.entity
 
 import jakarta.persistence.*
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties
+import com.fasterxml.jackson.annotation.JsonIgnore
 import java.util.UUID
 
 @Entity
@@ -14,7 +14,7 @@ class ApplicantProfile(
     @OneToOne(fetch = FetchType.LAZY)
     @MapsId
     @JoinColumn(name = "user_id")
-    @JsonIgnoreProperties("passwordHash", "hibernateLazyInitializer", "handler")
+    @JsonIgnore
     var user: User? = null,
 
     @Column(name = "first_name", nullable = false)
